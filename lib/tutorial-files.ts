@@ -60,64 +60,36 @@ export function parseLineRange(range?: string) {
   return { start, end }
 }
 
+// A comma-separated list of ranges, e.g. "1:12,40:58".
+export function parseLineRanges(range?: string) {
+  if (!range) {
+    return null
+  }
+
+  const ranges = range.split(",").map((part) => parseLineRange(part))
+
+  if (ranges.some((item) => item === null)) {
+    return null
+  }
+
+  return ranges as { start: number, end: number }[]
+}
+
 export function sliceCodeByRange(
   contents: string,
   range?: string,
 ) {
-  const parsedRange = parseLineRange(range)
+  const ranges = parseLineRanges(range)
 
-  if (!parsedRange) {
+  if (!ranges) {
     return contents
   }
 
-  const lines = contents
-    .split("\n")
-    .slice(parsedRange.start - 1, parsedRange.end)
+  const lines = contents.split("\n")
 
-  return collapseUnfocusedGaps(lines).join("\n")
-}
-
-function collapseUnfocusedGaps(
-  lines: string[],
-  contextLines = 6,
-) {
-  const maxGap = contextLines * 2 + 1
-  const result: string[] = []
-  let index = 0
-
-  while (index < lines.length) {
-    const line = lines[index]
-    result.push(line)
-
-    if (line === "// !focus(end)") {
-      let nextFocusStart = index + 1
-      while (
-        nextFocusStart < lines.length &&
-        lines[nextFocusStart] !== "// !focus(start)"
-      ) {
-        nextFocusStart += 1
-      }
-
-      if (nextFocusStart < lines.length) {
-        const gap = lines.slice(index + 1, nextFocusStart)
-        if (gap.length > maxGap) {
-          result.push(
-            ...gap.slice(0, contextLines),
-            "// ...",
-            ...gap.slice(-contextLines),
-          )
-        } else {
-          result.push(...gap)
-        }
-        index = nextFocusStart
-        continue
-      }
-    }
-
-    index += 1
-  }
-
-  return result
+  return ranges
+    .map(({ start, end }) => lines.slice(start - 1, end).join("\n"))
+    .join("\n// ...\n")
 }
 
 export function getExtension(fileName: string) {

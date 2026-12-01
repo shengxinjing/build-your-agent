@@ -58,18 +58,18 @@ test("parseLineRange and sliceCodeByRange support 1-based inclusive ranges", () 
     ["two", "three"].join("\n"),
   )
 
-  const longGappedSource = [
-    "// !focus(start)",
-    "import { a } from './helper.js'",
-    "// !focus(end)",
-    ...Array.from({ length: 20 }, (_, i) => `const line${i} = ${i}`),
-    "// !focus(start)",
-    "export function run() {}",
-    "// !focus(end)",
-  ].join("\n")
-  const collapsed = sliceCodeByRange(longGappedSource, "1:26")
-  assert.ok(collapsed.includes("// ..."))
-  assert.ok(collapsed.split("\n").length < 20)
+  assert.equal(
+    sliceCodeByRange(
+      ["one", "two", "three", "four", "five", "six"].join("\n"),
+      "1:2,5:6",
+    ),
+    ["one", "two", "// ...", "five", "six"].join("\n"),
+  )
+
+  assert.equal(
+    sliceCodeByRange(["one", "two"].join("\n"), "1:2,oops"),
+    ["one", "two"].join("\n"),
+  )
 })
 
 test("extractHighlightedCodeText reconstructs text from compact tokens or falls back to code", () => {

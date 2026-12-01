@@ -218,27 +218,29 @@ test("the course generator emits focus-aware s01 CodeHike steps", async () => {
   const headings = section.match(/^## !!steps(?:\s|$)/gm) || []
   const titledHeadings = section.match(/^## !!steps \S+/gm) || []
   const snapshots = [...section.matchAll(
-    /```js ! agent\.js range=(\d+):(\d+)\n([\s\S]*?)\n```/g,
+    /```js ! agent\.js range=([\d:,]+)\n([\s\S]*?)\n```/g,
   )]
 
   assert.equal(headings.length, 6)
   assert.equal(titledHeadings.length, 1)
   assert.equal(snapshots.length, 6)
   for (const snapshot of snapshots) {
-    const start = Number(snapshot[1])
-    const end = Number(snapshot[2])
-    const lines = snapshot[3].split("\n")
-    const firstFocus = lines.indexOf("// !focus(start)") + 1
-    const lastFocus = lines.lastIndexOf("// !focus(end)") + 1
+    const ranges = snapshot[1].split(",").map((part) => part.split(":").map(Number))
+    const lines = snapshot[2].split("\n")
+    const isVisible = (lineNumber) =>
+      ranges.some(([start, end]) => start <= lineNumber && lineNumber <= end)
 
-    assert.ok(firstFocus > 0)
-    assert.ok(lastFocus >= firstFocus)
-    assert.ok(start <= firstFocus)
-    assert.ok(end >= lastFocus)
-    assert.ok(end <= lines.length)
+    assert.ok(lines.includes("// !focus(start)"))
+    lines.forEach((line, index) => {
+      if (/^\/\/ !focus\((?:start|end)\)$/.test(line)) assert.ok(isVisible(index + 1))
+    })
+    ranges.forEach(([start, end], index) => {
+      assert.ok(start >= 1 && start <= end && end <= lines.length)
+      if (index > 0) assert.ok(start > ranges[index - 1][1] + 1)
+    })
   }
-  assert.ok(new Set(snapshots.map((snapshot) => `${snapshot[1]}:${snapshot[2]}`)).size > 1)
-  const finalCode = snapshots.at(-1)[3]
+  assert.ok(new Set(snapshots.map((snapshot) => snapshot[1])).size > 1)
+  const finalCode = snapshots.at(-1)[2]
     .replace(/^\/\/ !focus\((?:start|end)\)\n?/gm, "")
     .trimEnd()
   assert.equal(finalCode, target.trimEnd())
@@ -266,7 +268,7 @@ test("the course generator emits expected step counts and safe focus markers", a
   }
 
   // A focus marker is a comment, so it must never sit inside a multi-line template literal.
-  for (const block of content.matchAll(/```js ! agent\.js range=[\d:]+\n([\s\S]*?)\n```/g)) {
+  for (const block of content.matchAll(/```js ! agent\.js range=[\d:,]+\n([\s\S]*?)\n```/g)) {
     let insideTemplate = false
     for (const line of block[1].split("\n")) {
       if (/^\/\/ !focus\((?:start|end)\)$/.test(line)) assert.equal(insideTemplate, false)

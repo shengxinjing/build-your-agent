@@ -66,7 +66,7 @@ export async function ask(messages) {
 
 本次代码变化：7 行。
 
-```js ! agent.js range=4:19
+```js ! agent.js range=1:19
 import {
   callLlm,
   runChatCli,
@@ -103,7 +103,7 @@ async function main() {
 
 > **本章思考题**：试着问它：“当前目录下有哪些 JS 文件？”你会发现它只会教你敲 `ls`，自己却动不了手。不想每次都人工复制命令、粘贴结果当“传话筒”，代码里还得加哪两样东西？下一章 `s01` 我们直接加上。
 
-```js ! agent.js range=11:26
+```js ! agent.js range=1:26
 import {
   callLlm,
   runChatCli,
@@ -163,7 +163,7 @@ flowchart TD
 
 本次代码变化：1 行。
 
-```js ! agent.js range=1:13
+```js ! agent.js range=1:22
 import {
   callLlm,
 // !focus(start)
@@ -198,7 +198,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：2 行。
 
-```js ! agent.js range=1:19
+```js ! agent.js range=1:24
 import {
   callLlm,
   runBash,
@@ -235,7 +235,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=2:32
+```js ! agent.js range=1:37
 import {
   callLlm,
   runBash,
@@ -285,7 +285,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：11 行。
 
-```js ! agent.js range=15:43
+```js ! agent.js range=1:48
 import {
   callLlm,
   runBash,
@@ -350,7 +350,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：12 行。
 
-```js ! agent.js range=23:52
+```js ! agent.js range=1:60
 import {
   callLlm,
   runBash,
@@ -443,7 +443,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：靠一个 `bash` 虽然能跑通，但如果读文件总拼 `cat`、改代码总拼 `sed`，既费 Token 又容易把引号转义改坏。要是再加读写改查 4 个新工具，难道在循环里连写 5 个 `if / else`？下一章 `s02` 我们用一张表把它解耦。
 
-```js ! agent.js range=40:59
+```js ! agent.js range=1:55
 import {
   callLlm,
   runBash,
@@ -547,7 +547,7 @@ flowchart TD
 
 本次代码变化：7 行。
 
-```js ! agent.js range=1:25
+```js ! agent.js range=1:21,31:42,48:61
 import {
   callLlm,
   runBash,
@@ -622,7 +622,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：21 行。
 
-```js ! agent.js range=7:37
+```js ! agent.js range=1:37,43:56
 import {
   callLlm,
   runBash,
@@ -692,7 +692,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=15:57
+```js ! agent.js range=1:60
 import {
   callLlm,
   runBash,
@@ -766,7 +766,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：12 行。
 
-```js ! agent.js range=13:48
+```js ! agent.js range=1:70
 import {
   callLlm,
   runBash,
@@ -879,7 +879,7 @@ flowchart TD
 
 > **本章思考题**：工具配齐后，Agent 干活利索多了，但闯祸半径也跟着变大了。虽然 `helper.js` 的 `runBash` 里临时硬编码了几条极端黑名单，但万一你随口说句“清理一下项目”，模型调 `bash` 跑起 `rm notes.txt`，现在的循环还是拿来就执行，连问都不问一声。怎么在不破坏查表结构的前提下，在工具执行前加一道分级“权限门”？下一章 `s03` 我们接着改。
 
-```js ! agent.js range=23:92
+```js ! agent.js range=1:88
 import {
   callLlm,
   runBash,
@@ -1021,7 +1021,7 @@ flowchart TD
 
 本次代码变化：2 行。
 
-```js ! agent.js range=5:23
+```js ! agent.js range=9:19,53:60,65:85
 import {
   callLlm,
   runBash,
@@ -1119,7 +1119,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：3 行。
 
-```js ! agent.js range=47:67
+```js ! agent.js range=9:17,51:63,68:88
 import {
   callLlm,
   runBash,
@@ -1233,7 +1233,7 @@ flowchart TD
 
 本次代码变化：11 行。
 
-```js ! agent.js range=50:78
+```js ! agent.js range=9:17,51:74,79:99
 import {
   callLlm,
   runBash,
@@ -1345,7 +1345,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：11 行。
 
-```js ! agent.js range=73:99
+```js ! agent.js range=9:17,51:72,77:106
 import {
   callLlm,
   runBash,
@@ -1484,7 +1484,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：权限门现在直接写在 `agentLoop` 里。如果后面还要加工具调用日志、大输出预警、结束统计，每加一条规矩都要改一次主循环吗？能不能在循环里预留几个固定挂钩，让这些能力自己挂上去？下一章 `s04` 我们用 Hooks 来解耦。
 
-```js ! agent.js range=61:122
+```js ! agent.js range=9:17,51:118
 import {
   callLlm,
   runBash,
@@ -1656,7 +1656,7 @@ flowchart TD
 
 本次代码变化：16 行。
 
-```js ! agent.js range=5:79
+```js ! agent.js range=9:19,52:79,87:97,102:109,117:128
 import {
   callLlm,
   runBash,
@@ -1795,7 +1795,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：15 行。
 
-```js ! agent.js range=64:146
+```js ! agent.js range=9:17,50:90,98:108,113:120,128:143
 import {
   callLlm,
   runBash,
@@ -1949,7 +1949,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：30 行。
 
-```js ! agent.js range=84:117
+```js ! agent.js range=9:17,50:129
 import {
   callLlm,
   runBash,
@@ -2089,7 +2089,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：7 行。
 
-```js ! agent.js range=75:101
+```js ! agent.js range=9:17,50:130
 import {
   callLlm,
   runBash,
@@ -2230,7 +2230,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：9 行。
 
-```js ! agent.js range=80:130
+```js ! agent.js range=9:17,50:141
 import {
   callLlm,
   runBash,
@@ -2382,7 +2382,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：17 行。
 
-```js ! agent.js range=87:131
+```js ! agent.js range=9:17,50:156
 import {
   callLlm,
   runBash,
@@ -2569,7 +2569,7 @@ Hook 机制让商业 Agent 能围绕稳定的主循环持续长出新能力：
 
 > **本章思考题**：工具、权限、Hook 都稳住了，但如果你一次交给它五六个连贯步骤，模型常常做到第三步就忘了开头、漏掉收尾。怎么让 Agent 在动手前先列出一份可见清单，边干活边打勾？下一章 `s05` 我们加上 `todo_write`。
 
-```js ! agent.js range=93:163
+```js ! agent.js range=9:17,50:163
 import {
   callLlm,
   runBash,
@@ -2773,7 +2773,7 @@ flowchart TD
 
 本次代码变化：27 行。
 
-```js ! agent.js range=75:94
+```js ! agent.js range=9:17,40:56,79:91,97:135
 import {
   callLlm,
   runBash,
@@ -2918,7 +2918,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：9 行。
 
-```js ! agent.js range=82:134
+```js ! agent.js range=9:17,40:56,79:132
 import {
   callLlm,
   runBash,
@@ -3060,7 +3060,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：33 行。
 
-```js ! agent.js range=5:99
+```js ! agent.js range=9:19,42:95,118:163
 import {
   callLlm,
   runBash,
@@ -3253,7 +3253,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：先预测一下：如果模型第 1 轮读文件、第 2 轮调了 `todo_write`、第 3 和第 4 轮继续查文件，第 5 次请求前会触发提醒吗？另外，如果其中一步要翻十几个文件做调研，所有读取输出都塞进主 `messages` 很快会撑爆上下文。能不能临时派一个助理去独立上下文里调研，最后只带回一段摘要？下一章 `s06` 我们来做 Subagent。
 
-```js ! agent.js range=109:171
+```js ! agent.js range=9:17,40:87,110:173
 import {
   callLlm,
   runBash,
@@ -3470,7 +3470,7 @@ flowchart TD
 
 本次代码变化：1 行。
 
-```js ! agent.js range=6:24
+```js ! agent.js range=9:20,61:68,83:92,141:160
 import {
   callLlm,
   runBash,
@@ -3646,7 +3646,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：7 行。
 
-```js ! agent.js range=79:103
+```js ! agent.js range=9:18,59:66,81:99,148:167
 import {
   callLlm,
   runBash,
@@ -3829,7 +3829,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：12 行。
 
-```js ! agent.js range=86:181
+```js ! agent.js range=9:18,59:66,81:109,158:181
 import {
   callLlm,
   runBash,
@@ -4026,7 +4026,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：10 行。
 
-```js ! agent.js range=92:119
+```js ! agent.js range=9:18,59:66,81:119,168:189
 import {
   callLlm,
   runBash,
@@ -4251,7 +4251,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：先确认一下权限边界：如果让子代理执行 `rm notes.txt`，终端还会弹出 `[y/N]` 确认吗？（回头看第 4 帧的 `PreToolUse` 就知道答案。）另外，项目里还有代码规范、发布流程、排障手册等专业文档，全塞进 `SYSTEM` 每轮都在烧 Token。能不能只在提示词里放目录，模型需要时再按需加载全文？下一章 `s07` 我们来做 Skill Loading。
 
-```js ! agent.js range=5:207
+```js ! agent.js range=9:20,61:75,90:129,178:203
 import {
   callLlm,
   runBash,
@@ -4502,7 +4502,7 @@ flowchart TD
 
 本次代码变化：5 行。
 
-```js ! agent.js range=1:30
+```js ! agent.js range=1:28,75:82,98:108,127:134,194:204
 // !focus(start)
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -4722,7 +4722,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：17 行。
 
-```js ! agent.js range=10:44
+```js ! agent.js range=1:41,88:95,111:121,140:147,207:217
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import {
@@ -4955,7 +4955,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：12 行。
 
-```js ! agent.js range=27:55
+```js ! agent.js range=1:51,98:105,121:131,150:157,217:227
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import {
@@ -5198,7 +5198,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=32:152
+```js ! agent.js range=1:56,103:117,133:148,167:174,234:244
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import {
@@ -5478,7 +5478,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：现在专业知识不会一开始就塞满提示词了，但只要对话一长，模型反复读文件、跑命令、看报错，`messages` 还是会越滚越大直到超限。如果不靠重开会话，怎么在尽量不丢关键线索的前提下给长对话瘦身？下一章 `s08` 我们来做 Context Compact。
 
-```js ! agent.js range=155:244
+```js ! agent.js range=1:54,101:113,129:140,159:170,230:240
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import {
@@ -5838,7 +5838,7 @@ flowchart TD
 
 本次代码变化：3 行。
 
-```js ! agent.js range=1:26
+```js ! agent.js range=1:7,12:22,46:59,111:118,137:145,198:223,228:241
 // !focus(start)
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 // !focus(end)
@@ -6095,7 +6095,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：11 行。
 
-```js ! agent.js range=38:66
+```js ! agent.js range=1:5,10:18,42:68,120:127,146:154,207:232,237:250
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -6361,7 +6361,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=49:241
+```js ! agent.js range=1:5,10:18,42:82,134:141,160:168,221:250,255:268
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -6645,7 +6645,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：11 行。
 
-```js ! agent.js range=39:254
+```js ! agent.js range=1:5,10:18,42:94,146:153,172:180,233:263,268:281
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -6942,7 +6942,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：27 行。
 
-```js ! agent.js range=38:281
+```js ! agent.js range=1:5,10:18,42:122,174:181,200:208,261:292,297:310
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -7268,7 +7268,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：28 行。
 
-```js ! agent.js range=38:309
+```js ! agent.js range=1:5,10:18,42:145,197:204,223:231,284:318,323:336
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -7620,7 +7620,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=44:337
+```js ! agent.js range=1:5,10:18,42:157,209:216,235:243,296:344,349:362
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -7998,7 +7998,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：19 行。
 
-```js ! agent.js range=136:385
+```js ! agent.js range=1:5,10:18,42:156,208:221,240:250,303:358,363:381
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -8425,7 +8425,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：现在单次长会话能稳稳跑下去了，但一旦退出终端、明天重新打开，`messages` 依然从零开始，你的代码偏好和项目约定还得再说一遍。怎么把“下次还要用”的长期信息自动留下来，同时又不让记忆变成新的垃圾堆？下一章 `s09` 我们来做 Memory。
 
-```js ! agent.js range=304:356
+```js ! agent.js range=1:5,10:18,42:154,206:217,236:244,297:357,362:376
 import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -8862,7 +8862,7 @@ flowchart TD
 
 本次代码变化：9 行。
 
-```js ! agent.js range=1:18
+```js ! agent.js range=1:14,51:58,149:163,307:331,336:343,371:379
 // !focus(start)
 import {
   readdirSync,
@@ -9257,7 +9257,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=45:87
+```js ! agent.js range=1:12,49:83,173:187,331:355,360:367,395:403
 import {
   readdirSync,
   readFileSync,
@@ -9676,7 +9676,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：20 行。
 
-```js ! agent.js range=51:107
+```js ! agent.js range=1:12,49:105,195:209,353:377,382:389,417:425
 import {
   readdirSync,
   readFileSync,
@@ -10117,7 +10117,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：18 行。
 
-```js ! agent.js range=90:125
+```js ! agent.js range=1:12,49:121,211:225,369:393,398:405,433:441
 import {
   readdirSync,
   readFileSync,
@@ -10574,7 +10574,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=101:144
+```js ! agent.js range=1:12,49:147,237:251,395:419,424:431,459:467
 import {
   readdirSync,
   readFileSync,
@@ -11057,7 +11057,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：24 行。
 
-```js ! agent.js range=134:175
+```js ! agent.js range=1:12,49:171,261:275,419:443,448:455,483:491
 import {
   readdirSync,
   readFileSync,
@@ -11564,7 +11564,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=255:461
+```js ! agent.js range=1:12,49:169,259:282,426:457,462:469,497:505
 import {
   readdirSync,
   readFileSync,
@@ -12085,7 +12085,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=45:176
+```js ! agent.js range=1:12,49:189,279:300,444:471,476:483,511:519
 import {
   readdirSync,
   readFileSync,
@@ -12620,7 +12620,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：22 行。
 
-```js ! agent.js range=157:196
+```js ! agent.js range=1:12,49:209,299:320,464:491,496:503,531:539
 import {
   readdirSync,
   readFileSync,
@@ -13175,7 +13175,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：21 行。
 
-```js ! agent.js range=176:534
+```js ! agent.js range=1:12,49:226,316:337,481:515,520:530,558:566
 import {
   readdirSync,
   readFileSync,
@@ -13757,7 +13757,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：10 行。
 
-```js ! agent.js range=198:225
+```js ! agent.js range=1:12,49:236,326:347,491:521,526:534,562:570
 import {
   readdirSync,
   readFileSync,
@@ -14343,7 +14343,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：32 行。
 
-```js ! agent.js range=206:572
+```js ! agent.js range=1:12,49:267,357:378,522:552,557:568,596:604
 import {
   readdirSync,
   readFileSync,
@@ -14995,7 +14995,7 @@ remember: 我写教程时喜欢先给最小可运行代码，再解释原理。�
 
 > **本章思考题**：看看刚才写的 `buildSystem()`，身份说明、技能目录、压缩规则、记忆索引全都硬拼在一条大模板字符串里，工具清单甚至还没动态同步。等后面再加任务系统、团队协作和 MCP 工具，这样硬拼很快会失控。能不能把系统提示词改造成按当前状态拼装的流水线？下一章 `s10` 我们来重构 System Prompt。
 
-```js ! agent.js range=235:609
+```js ! agent.js range=1:12,49:268,358:379,523:553,558:567,595:605
 import {
   readdirSync,
   readFileSync,
@@ -15655,7 +15655,7 @@ flowchart TD
 
 本次代码变化：5 行。
 
-```js ! agent.js range=352:374
+```js ! agent.js range=356:370,528:536,543:546,551:554,595:608
 import {
   readdirSync,
   readFileSync,
@@ -16279,7 +16279,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：8 行。
 
-```js ! agent.js range=355:380
+```js ! agent.js range=356:378,536:544,551:554,559:562,603:616
 import {
   readdirSync,
   readFileSync,
@@ -16911,7 +16911,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：6 行。
 
-```js ! agent.js range=364:387
+```js ! agent.js range=356:384,542:550,557:560,565:568,609:622
 import {
   readdirSync,
   readFileSync,
@@ -17549,7 +17549,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：8 行。
 
-```js ! agent.js range=370:395
+```js ! agent.js range=356:392,550:558,565:568,573:576,617:630
 import {
   readdirSync,
   readFileSync,
@@ -18195,7 +18195,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：14 行。
 
-```js ! agent.js range=370:401
+```js ! agent.js range=356:406,564:572,579:582,587:590,631:644
 import {
   readdirSync,
   readFileSync,
@@ -18855,7 +18855,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：20 行。
 
-```js ! agent.js range=544:634
+```js ! agent.js range=356:400,548:559,566:569,574:577,618:636
 import {
   readdirSync,
   readFileSync,
@@ -19527,7 +19527,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：到这里，技能、压缩、记忆、动态提示词都就位了。但只要放进真实网络环境，模型接口随时可能返回 `429` 限流、`529` 过载，或者回答太长被半路截断，现在的循环一碰就断。怎么按错误类型走不同的恢复分支，让 Agent 抗住真实抖动？下一章 `s11` 我们来做 Error Recovery。
 
-```js ! agent.js range=560:635
+```js ! agent.js range=356:400,548:557,564:574,613:631
 import {
   readdirSync,
   readFileSync,
@@ -20217,7 +20217,7 @@ flowchart TD
 
 本次代码变化：10 行。
 
-```js ! agent.js range=352:379
+```js ! agent.js range=356:375,560:567,578:598,631:639
 import {
   readdirSync,
   readFileSync,
@@ -20872,7 +20872,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=352:392
+```js ! agent.js range=356:390,575:582,593:613,646:654
 import {
   readdirSync,
   readFileSync,
@@ -21542,7 +21542,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：21 行。
 
-```js ! agent.js range=352:413
+```js ! agent.js range=356:411,596:603,614:634,667:675
 import {
   readdirSync,
   readFileSync,
@@ -22233,7 +22233,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：18 行。
 
-```js ! agent.js range=352:657
+```js ! agent.js range=356:410,595:606,617:654,687:695
 import {
   readdirSync,
   readFileSync,
@@ -22944,7 +22944,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：9 行。
 
-```js ! agent.js range=620:647
+```js ! agent.js range=355:407,592:600,611:647,680:688
 import {
   readdirSync,
   readFileSync,
@@ -23648,7 +23648,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：12 行。
 
-```js ! agent.js range=354:419
+```js ! agent.js range=355:425,610:618,629:659,692:700
 import {
   readdirSync,
   readFileSync,
@@ -24364,7 +24364,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：21 行。
 
-```js ! agent.js range=352:725
+```js ! agent.js range=355:427,612:620,631:678,711:721
 import {
   readdirSync,
   readFileSync,
@@ -25121,7 +25121,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：到这里，单个会话里的 Agent 已经很抗造了。但回头看 `s05` 的 `todo_write`，那份清单只活在内存里，进程一退就消失，也描述不了“任务 B 必须等任务 A 完成后才能认领”的先后依赖。要让大型工程跨会话推进，怎么把计划持久化成一张带依赖的任务图？下一章 `s12` 我们来做 Task System。
 
-```js ! agent.js range=398:662
+```js ! agent.js range=355:426,611:619,630:678,711:719
 import {
   readdirSync,
   readFileSync,
@@ -25896,7 +25896,7 @@ flowchart TD
 
 本次代码变化：16 行。
 
-```js ! agent.js range=255:288
+```js ! agent.js range=259:284,539:546,563:570,725:733
 import {
   readdirSync,
   readFileSync,
@@ -26645,7 +26645,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：23 行。
 
-```js ! agent.js range=271:601
+```js ! agent.js range=259:297,552:570,587:597,752:760
 import {
   readdirSync,
   readFileSync,
@@ -27421,7 +27421,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：25 行。
 
-```js ! agent.js range=278:628
+```js ! agent.js range=259:319,574:596,613:624,779:787
 import {
   readdirSync,
   readFileSync,
@@ -28224,7 +28224,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：10 行。
 
-```js ! agent.js range=303:636
+```js ! agent.js range=259:321,576:603,620:632,787:795
 import {
   readdirSync,
   readFileSync,
@@ -29035,7 +29035,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=286:662
+```js ! agent.js range=259:341,596:628,645:658,813:821
 import {
   readdirSync,
   readFileSync,
@@ -29892,7 +29892,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：任务图已经能跨会话保存、按依赖解锁了，但工具调用依然是同步阻塞的。如果某个任务要跑一次耗时几分钟的 `npm install` 或全量测试，整条主循环就会卡在原地什么都干不了。怎么把慢命令丢到后台异步执行，让 Agent 先干别的、跑完再收通知？下一章 `s13` 我们来做 Background Tasks。
 
-```js ! agent.js range=306:847
+```js ! agent.js range=259:355,610:647,664:678,833:843
 import {
   readdirSync,
   readFileSync,
@@ -30784,7 +30784,7 @@ flowchart TD
 
 本次代码变化：8 行。
 
-```js ! agent.js range=2:367
+```js ! agent.js range=6:16,347:365,560:570,746:755,800:847
 import {
   readdirSync,
   readFileSync,
@@ -31647,7 +31647,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=350:588
+```js ! agent.js range=6:14,345:375,570:584,760:769,814:861
 import {
   readdirSync,
   readFileSync,
@@ -32524,7 +32524,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=362:395
+```js ! agent.js range=6:14,345:391,586:596,772:781,826:873
 import {
   readdirSync,
   readFileSync,
@@ -33413,7 +33413,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：19 行。
 
-```js ! agent.js range=378:414
+```js ! agent.js range=6:14,345:410,605:615,791:800,845:892
 import {
   readdirSync,
   readFileSync,
@@ -34321,7 +34321,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：8 行。
 
-```js ! agent.js range=850:888
+```js ! agent.js range=6:14,345:408,603:613,789:798,843:902
 import {
   readdirSync,
   readFileSync,
@@ -35239,7 +35239,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：24 行。
 
-```js ! agent.js range=397:923
+```js ! agent.js range=6:14,345:430,625:635,811:824,869:928
 import {
   readdirSync,
   readFileSync,
@@ -36183,7 +36183,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=351:947
+```js ! agent.js range=6:14,345:439,634:644,820:831,876:943
 import {
   readdirSync,
   readFileSync,
@@ -37162,7 +37162,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：现在慢命令放进后台不会卡住主循环了，但整个循环依然是被动的：只有你敲一句输入，它才会启动一次。如果希望 Agent 每天早上定时巡检，或者每隔几分钟自动检查任务板，怎么让“时间”本身变成触发循环的入口？下一章 `s14` 我们来做 Cron Scheduler。
 
-```js ! agent.js range=367:968
+```js ! agent.js range=6:14,345:461,656:666,842:860,905:978
 import {
   readdirSync,
   readFileSync,
@@ -38189,7 +38189,7 @@ flowchart TD
 
 本次代码变化：3 行。
 
-```js ! agent.js range=14:33
+```js ! agent.js range=18:29,440:458,741:748,770:777,843:853,901:909,914:922,932:967
 import {
   readdirSync,
   readFileSync,
@@ -39168,7 +39168,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：20 行。
 
-```js ! agent.js range=445:482
+```js ! agent.js range=18:27,438:478,761:768,790:797,863:873,921:929,934:942,952:987
 import {
   readdirSync,
   readFileSync,
@@ -40167,7 +40167,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：14 行。
 
-```js ! agent.js range=465:496
+```js ! agent.js range=18:27,438:492,775:782,804:811,877:887,935:943,948:956,966:1001
 import {
   readdirSync,
   readFileSync,
@@ -41180,7 +41180,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：15 行。
 
-```js ! agent.js range=478:834
+```js ! agent.js range=18:27,438:496,779:798,820:830,896:906,954:962,967:975,985:1020
 import {
   readdirSync,
   readFileSync,
@@ -42212,7 +42212,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：32 行。
 
-```js ! agent.js range=478:868
+```js ! agent.js range=18:27,438:522,805:830,852:864,930:940,988:996,1001:1009,1019:1054
 import {
   readdirSync,
   readFileSync,
@@ -43278,7 +43278,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：23 行。
 
-```js ! agent.js range=489:1079
+```js ! agent.js range=18:27,438:538,821:844,866:876,942:952,1000:1008,1013:1021,1031:1075
 import {
   readdirSync,
   readFileSync,
@@ -44365,7 +44365,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：17 行。
 
-```js ! agent.js range=507:975
+```js ! agent.js range=18:27,438:554,837:860,882:892,958:971,1019:1027,1032:1040,1050:1090
 import {
   readdirSync,
   readFileSync,
@@ -45467,7 +45467,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：32 行。
 
-```js ! agent.js range=523:1125
+```js ! agent.js range=18:27,438:571,854:877,899:909,975:986,1034:1042,1047:1055,1065:1124
 import {
   readdirSync,
   readFileSync,
@@ -46603,7 +46603,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：17 行。
 
-```js ! agent.js range=469:1136
+```js ! agent.js range=18:27,438:585,868:891,913:923,989:1000,1048:1056,1061:1069,1079:1137
 import {
   readdirSync,
   readFileSync,
@@ -47774,7 +47774,7 @@ Schedule a task to print the current date every 1 minutes
 
 > **本章思考题**：到这里，单个 Agent 已经能管任务图、跑后台、按时自启动。但面对前后端联调、一边改实现一边补测试这种大活，单兵还是忙不过来。如果不再只派一次性的子代理，而是拉起几个有名字、有角色、靠收件箱异步沟通的队友，这套协作层该怎么设计？下一章 `s15` 我们来做 Agent Teams。
 
-```js ! agent.js range=434:1156
+```js ! agent.js range=18:27,438:603,886:909,931:941,1007:1020,1068:1078,1083:1093,1103:1164
 import {
   readdirSync,
   readFileSync,
@@ -48995,7 +48995,7 @@ flowchart TD
 
 本次代码变化：10 行。
 
-```js ! agent.js range=1:605
+```js ! agent.js range=3:13,23:30,583:603,902:909,934:944,1011:1018,1139:1147
 import {
   readdirSync,
   readFileSync,
@@ -50159,7 +50159,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：7 行。
 
-```js ! agent.js range=587:611
+```js ! agent.js range=3:11,21:28,581:608,907:914,939:949,1016:1023,1144:1152
 import {
   readdirSync,
   readFileSync,
@@ -51328,7 +51328,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：20 行。
 
-```js ! agent.js range=595:977
+```js ! agent.js range=3:11,21:28,581:618,917:932,957:973,1040:1047,1168:1176
 import {
   readdirSync,
   readFileSync,
@@ -52521,7 +52521,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=595:625
+```js ! agent.js range=3:11,21:28,581:631,930:943,968:980,1047:1054,1175:1183
 import {
   readdirSync,
   readFileSync,
@@ -53721,7 +53721,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：31 行。
 
-```js ! agent.js range=605:653
+```js ! agent.js range=3:11,21:28,581:662,961:974,999:1011,1078:1085,1206:1214
 import {
   readdirSync,
   readFileSync,
@@ -54952,7 +54952,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：32 行。
 
-```js ! agent.js range=636:685
+```js ! agent.js range=3:11,21:28,581:694,993:1006,1031:1043,1110:1117,1238:1246
 import {
   readdirSync,
   readFileSync,
@@ -56215,7 +56215,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：9 行。
 
-```js ! agent.js range=671:1055
+```js ! agent.js range=3:11,21:28,581:697,996:1016,1041:1056,1123:1130,1251:1259
 import {
   readdirSync,
   readFileSync,
@@ -57491,7 +57491,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：5 行。
 
-```js ! agent.js range=1113:1264
+```js ! agent.js range=3:11,21:28,581:695,994:1012,1037:1050,1117:1129,1250:1260
 import {
   readdirSync,
   readFileSync,
@@ -58791,7 +58791,7 @@ Check your inbox for alice's result.
 
 > **本章思考题**：现在队友能通过文件邮箱自由收发文字了，但只要团队一忙起来，同时出现多份待审批计划，或者 Lead 想请某个正干活的队友优雅停机，光靠自由聊天根本对不上“哪条回复对应哪次请求”。怎么在文件邮箱之上叠一层带 `request_id` 的请求-响应协议？下一章 `s16` 我们来做 Team Protocols。
 
-```js ! agent.js range=17:695
+```js ! agent.js range=3:11,21:31,584:707,1006:1024,1049:1062,1129:1139,1260:1268
 import {
   readdirSync,
   readFileSync,
@@ -60110,7 +60110,7 @@ sequenceDiagram
 
 本次代码变化：12 行。
 
-```js ! agent.js range=584:716
+```js ! agent.js range=588:603,609:617,636:665,676:713,866:874,1023:1030,1058:1068,1135:1143,1266:1274
 import {
   readdirSync,
   readFileSync,
@@ -61401,7 +61401,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=696:1098
+```js ! agent.js range=588:599,605:613,632:661,672:716,869:877,1026:1040,1068:1094,1161:1169,1292:1300
 import {
   readdirSync,
   readFileSync,
@@ -62718,7 +62718,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=601:695
+```js ! agent.js range=588:599,605:617,636:691,702:744,897:905,1054:1066,1094:1116,1183:1191,1314:1322
 import {
   readdirSync,
   readFileSync,
@@ -64057,7 +64057,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：13 行。
 
-```js ! agent.js range=645:691
+```js ! agent.js range=588:599,605:615,634:702,713:755,908:916,1065:1077,1105:1127,1194:1202,1325:1333
 import {
   readdirSync,
   readFileSync,
@@ -65407,7 +65407,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：26 行。
 
-```js ! agent.js range=716:1226
+```js ! agent.js range=588:599,605:615,634:694,705:773,926:934,1083:1095,1123:1145,1212:1222,1345:1353
 import {
   readdirSync,
   readFileSync,
@@ -66777,7 +66777,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：21 行。
 
-```js ! agent.js range=630:791
+```js ! agent.js range=588:599,605:615,634:704,715:796,949:957,1106:1118,1146:1168,1235:1243,1366:1374
 import {
   readdirSync,
   readFileSync,
@@ -68168,7 +68168,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：28 行。
 
-```js ! agent.js range=776:1184
+```js ! agent.js range=588:599,605:615,634:700,711:802,955:963,1112:1140,1168:1194,1261:1269,1392:1400
 import {
   readdirSync,
   readFileSync,
@@ -69585,7 +69585,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：11 行。
 
-```js ! agent.js range=658:1411
+```js ! agent.js range=588:599,605:615,634:709,720:809,962:972,1121:1147,1175:1199,1266:1274,1397:1407
 import {
   readdirSync,
   readFileSync,
@@ -71039,7 +71039,7 @@ Spawn alice as a developer, then use request_shutdown for alice and check your i
 
 > **本章思考题**：到这里，单个 Agent 的循环、记忆、恢复、任务图、定时调度和多队友协议全都齐了，但所有工具依然写死在源码里。如果明天要接入公司文档库、数据库或部署平台，总不能每次都改主文件重发。怎么用标准协议在运行时动态发现外部工具，并无缝接进同一条循环和权限门？下一章 `s17` 我们来做 MCP Plugin。
 
-```js ! agent.js range=587:827
+```js ! agent.js range=588:605,611:621,640:719,730:835,988:996,1145:1171,1199:1223,1290:1297,1417:1425
 import {
   readdirSync,
   readFileSync,
@@ -72515,7 +72515,7 @@ flowchart TD
 
 本次代码变化：4 行。
 
-```js ! agent.js range=1007:1028
+```js ! agent.js range=424:431,1003:1024,1152:1159,1190:1197,1298:1306,1347:1354,1359:1375,1405:1413
 import {
   readdirSync,
   readFileSync,
@@ -73945,7 +73945,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：16 行。
 
-```js ! agent.js range=1011:1044
+```js ! agent.js range=424:431,1003:1040,1168:1175,1206:1213,1314:1322,1363:1370,1375:1391,1421:1429
 import {
   readdirSync,
   readFileSync,
@@ -75391,7 +75391,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：28 行。
 
-```js ! agent.js range=1015:1060
+```js ! agent.js range=424:431,1003:1068,1196:1203,1234:1241,1342:1350,1391:1398,1403:1419,1449:1457
 import {
   readdirSync,
   readFileSync,
@@ -76865,7 +76865,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：32 行。
 
-```js ! agent.js range=1043:1092
+```js ! agent.js range=424:431,1003:1100,1228:1235,1266:1273,1374:1382,1423:1430,1435:1451,1481:1489
 import {
   readdirSync,
   readFileSync,
@@ -78371,7 +78371,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：24 行。
 
-```js ! agent.js range=1082:1129
+```js ! agent.js range=424:431,1003:1126,1254:1261,1292:1299,1400:1408,1449:1456,1461:1477,1507:1515
 import {
   readdirSync,
   readFileSync,
@@ -79903,7 +79903,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：25 行。
 
-```js ! agent.js range=420:1332
+```js ! agent.js range=424:436,1008:1145,1273:1287,1318:1328,1429:1437,1478:1485,1490:1506,1536:1544
 import {
   readdirSync,
   readFileSync,
@@ -81464,7 +81464,7 @@ if (isMainModule(import.meta.url)) {
 
 本次代码变化：17 行。
 
-```js ! agent.js range=1002:1521
+```js ! agent.js range=424:434,1006:1154,1282:1294,1325:1333,1434:1444,1485:1492,1497:1517,1547:1555
 import {
   readdirSync,
   readFileSync,
@@ -83056,7 +83056,7 @@ if (isMainModule(import.meta.url)) {
 
 > **本章思考题**：从 `s00` 的一次 HTTP 请求走到 `s17` 的可扩展 Agent Runtime，代码主线已经完整落地。但往底层再多看一层：为什么对话越长请求往往越慢？模型内部到底是怎么逐个算出下一个 Token 的，KV Cache 和我们写过的上下文压缩、固定前缀 System Prompt 又是什么关系？收官篇 `s18`，我们把推理底层掀开一层，再给你一张后续进阶的扩展阅读地图。
 
-```js ! agent.js range=1475:1558
+```js ! agent.js range=424:434,1006:1150,1278:1290,1321:1329,1430:1438,1479:1489,1494:1514,1544:1554
 import {
   readdirSync,
   readFileSync,

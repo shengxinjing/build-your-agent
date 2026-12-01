@@ -165,7 +165,10 @@ export function CodeStage({
       )
     : highlightedCode
       ? (
+        // 章内逐帧做 token 过渡；换章时整块重挂载并淡入，避免几百个 token 同时乱飞。
+        // Frames within a chapter animate token by token; a new chapter remounts and fades in.
         <ThemedPre
+          key={currentMeta?.chapterId}
           code={highlightedCode}
           handlers={codeHandlers}
           className="h-full bg-transparent"

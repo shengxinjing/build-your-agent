@@ -1721,6 +1721,23 @@ html[data-theme="dark"] .journal-prose .mermaid-diagram svg [filter] {
   padding: 0.75rem 1rem 1.2rem !important;
 }
 
+.scrolly-code .theme-pre {
+  animation: scrolly-code-in 280ms ease-out both;
+}
+
+@keyframes scrolly-code-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolly-code .theme-pre {
+    animation: none;
+  }
+}
+
 .scrolly-focus-line {
   background: color-mix(in srgb, var(--accent) 13%, transparent);
   box-shadow: inset 2px 0 0 var(--accent);

@@ -37,8 +37,12 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/avatar.webp",
-    apple: "/avatar.webp",
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/logo.svg",
+    apple: "/apple-touch-icon.png",
   },
 }
 

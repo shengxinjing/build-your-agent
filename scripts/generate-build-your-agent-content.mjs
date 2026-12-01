@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { getChapterDisplayRanges } from "./agent-display-ranges.mjs"
 import { buildAgentSnapshots, parseAgentSteps } from "./agent-steps.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -123,10 +124,16 @@ async function renderChapter(chapter) {
       maxChangedLines: 40,
     })
 
+    const annotatedCodes = snapshots.map((snapshot) =>
+      addFocusAnnotations(snapshot.code.trimEnd(), snapshot.focusRanges))
+    const displayRanges = getChapterDisplayRanges(annotatedCodes)
+
     return snapshots.map((snapshot, index) => renderAgentStep({
-      introBody: index === 0 ? introExcerpt : "",
+      annotatedCode: annotatedCodes[index],
       closingBody: index === snapshots.length - 1 ? closingExcerpt : "",
+      displayRange: displayRanges[index],
       index,
+      introBody: index === 0 ? introExcerpt : "",
       snapshot,
       title,
     })).join("\n")
@@ -143,9 +150,15 @@ async function renderChapter(chapter) {
   ].join("\n")
 }
 
-function renderAgentStep({ introBody, closingBody, index, snapshot, title }) {
-  const annotatedCode = addFocusAnnotations(snapshot.code.trimEnd(), snapshot.focusRanges)
-  const displayRange = getFocusDisplayRange(annotatedCode)
+function renderAgentStep({
+  annotatedCode,
+  closingBody,
+  displayRange,
+  index,
+  introBody,
+  snapshot,
+  title,
+}) {
   const thinkingMatch = snapshot.description.match(/\n\n(> \*\*本章思考题\*\*[\s\S]*)$/)
   const mainDescription = thinkingMatch
     ? snapshot.description.slice(0, thinkingMatch.index).trimEnd()
@@ -170,20 +183,6 @@ function renderAgentStep({ introBody, closingBody, index, snapshot, title }) {
     "```",
     "",
   ].join("\n")
-}
-
-function getFocusDisplayRange(code, contextLines = 8) {
-  const lines = code.split("\n")
-  const firstFocus = lines.findIndex((line) => line === "// !focus(start)")
-  const lastFocus = lines.findLastIndex((line) => line === "// !focus(end)")
-
-  if (firstFocus < 0 || lastFocus < firstFocus) {
-    throw new Error("Agent step needs a complete focus range")
-  }
-
-  const start = Math.max(1, firstFocus + 1 - contextLines)
-  const end = Math.min(lines.length, lastFocus + 1 + contextLines)
-  return `${start}:${end}`
 }
 
 function addFocusAnnotations(code, ranges) {
